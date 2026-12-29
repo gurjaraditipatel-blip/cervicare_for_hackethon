@@ -1,0 +1,266 @@
+{
+  "model_version": "uci-biopsy-rf-v1.0",
+  "trained_at": "2026-12-27T07:09:21.149303+00:00",
+  "selected_model": "random_forest_balanced",
+  "train_rows": 668,
+  "test_rows": 167,
+  "data_summary": {
+    "dataset_file": "risk_factors_cervical_cancer.csv",
+    "dataset_source": "UCI ML Repository - Cervical Cancer (Risk Factors), ID 383",
+    "raw_shape": [
+      858,
+      36
+    ],
+    "duplicates_removed": 23,
+    "clean_rows": 835,
+    "feature_count": 17,
+    "target_column": "Biopsy",
+    "target_distribution": {
+      "negative_0": 781,
+      "positive_1": 54,
+      "positive_rate": 0.0647
+    },
+    "dropped_columns_reason": {
+      "STDs: Time since first diagnosis": ">90% missing (787/858)",
+      "STDs: Time since last diagnosis": ">90% missing (787/858)",
+      "Hinselmann, Schiller, Citology": "Clinical test outcomes excluded to prevent data leakage",
+      "Rare STD subtype columns": "Reduced to summary STD/HPV/Dx fields for patient-friendly screening input"
+    },
+    "missing_values_in_selected_features": {
+      "Age": 0,
+      "Number of sexual partners": 25,
+      "First sexual intercourse": 7,
+      "Num of pregnancies": 56,
+      "Smokes": 13,
+      "Smokes (years)": 13,
+      "Hormonal Contraceptives": 103,
+      "Hormonal Contraceptives (years)": 103,
+      "IUD": 112,
+      "IUD (years)": 112,
+      "STDs": 100,
+      "STDs (number)": 100,
+      "STDs:HPV": 100,
+      "Dx:HPV": 0,
+      "Dx:CIN": 0,
+      "Dx:Cancer": 0,
+      "Dx": 0
+    },
+    "missing_values_total_raw_columns": 26
+  },
+  "model_comparison": {
+    "logistic_regression_balanced": {
+      "model_name": "logistic_regression_balanced",
+      "cv_roc_auc_mean": 0.5854,
+      "cv_roc_auc_std": 0.0978,
+      "cv_f1_mean": 0.2199,
+      "test_accuracy": 0.7844,
+      "test_precision": 0.1429,
+      "test_recall": 0.4545,
+      "test_f1": 0.2174,
+      "test_roc_auc": 0.6976,
+      "confusion_matrix": [
+        [
+          126,
+          30
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    "random_forest_balanced": {
+      "model_name": "random_forest_balanced",
+      "cv_roc_auc_mean": 0.6411,
+      "cv_roc_auc_std": 0.1108,
+      "cv_f1_mean": 0.2155,
+      "test_accuracy": 0.8323,
+      "test_precision": 0.1852,
+      "test_recall": 0.4545,
+      "test_f1": 0.2632,
+      "test_roc_auc": 0.6702,
+      "confusion_matrix": [
+        [
+          134,
+          22
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    "gradient_boosting": {
+      "model_name": "gradient_boosting",
+      "cv_roc_auc_mean": 0.5949,
+      "cv_roc_auc_std": 0.1023,
+      "cv_f1_mean": 0.0619,
+      "test_accuracy": 0.9401,
+      "test_precision": 1.0,
+      "test_recall": 0.0909,
+      "test_f1": 0.1667,
+      "test_roc_auc": 0.581,
+      "confusion_matrix": [
+        [
+          156,
+          0
+        ],
+        [
+          10,
+          1
+        ]
+      ]
+    }
+  },
+  "feature_columns": [
+    "Age",
+    "Number of sexual partners",
+    "First sexual intercourse",
+    "Num of pregnancies",
+    "Smokes",
+    "Smokes (years)",
+    "Hormonal Contraceptives",
+    "Hormonal Contraceptives (years)",
+    "IUD",
+    "IUD (years)",
+    "STDs",
+    "STDs (number)",
+    "STDs:HPV",
+    "Dx:HPV",
+    "Dx:CIN",
+    "Dx:Cancer",
+    "Dx"
+  ],
+  "feature_labels": {
+    "Age": "Age (years)",
+    "Number of sexual partners": "Number of sexual partners",
+    "First sexual intercourse": "Age at first sexual intercourse",
+    "Num of pregnancies": "Number of pregnancies",
+    "Smokes": "History of smoking",
+    "Smokes (years)": "Years of smoking",
+    "Hormonal Contraceptives": "Hormonal contraceptive use",
+    "Hormonal Contraceptives (years)": "Years of hormonal contraceptive use",
+    "IUD": "Intrauterine device (IUD) use",
+    "IUD (years)": "Years of IUD use",
+    "STDs": "History of STDs",
+    "STDs (number)": "Number of prior STDs",
+    "STDs:HPV": "Prior HPV STD record",
+    "Dx:HPV": "Previous HPV diagnosis",
+    "Dx:CIN": "Previous CIN diagnosis",
+    "Dx:Cancer": "Previous cancer diagnosis",
+    "Dx": "Any prior relevant diagnosis"
+  },
+  "feature_medians": {
+    "Age": 26.0,
+    "Number of sexual partners": 2.0,
+    "First sexual intercourse": 17.0,
+    "Num of pregnancies": 2.0,
+    "Smokes": 0.0,
+    "Smokes (years)": 0.0,
+    "Hormonal Contraceptives": 1.0,
+    "Hormonal Contraceptives (years)": 0.5,
+    "IUD": 0.0,
+    "IUD (years)": 0.0,
+    "STDs": 0.0,
+    "STDs (number)": 0.0,
+    "STDs:HPV": 0.0,
+    "Dx:HPV": 0.0,
+    "Dx:CIN": 0.0,
+    "Dx:Cancer": 0.0,
+    "Dx": 0.0
+  },
+  "global_shap_importance": [
+    {
+      "feature": "Hormonal Contraceptives (years)",
+      "label": "Years of hormonal contraceptive use",
+      "mean_abs_shap": 0.03951
+    },
+    {
+      "feature": "Age",
+      "label": "Age (years)",
+      "mean_abs_shap": 0.02403
+    },
+    {
+      "feature": "STDs",
+      "label": "History of STDs",
+      "mean_abs_shap": 0.02258
+    },
+    {
+      "feature": "STDs (number)",
+      "label": "Number of prior STDs",
+      "mean_abs_shap": 0.02156
+    },
+    {
+      "feature": "First sexual intercourse",
+      "label": "Age at first sexual intercourse",
+      "mean_abs_shap": 0.0166
+    },
+    {
+      "feature": "Num of pregnancies",
+      "label": "Number of pregnancies",
+      "mean_abs_shap": 0.01244
+    },
+    {
+      "feature": "IUD (years)",
+      "label": "Years of IUD use",
+      "mean_abs_shap": 0.0114
+    },
+    {
+      "feature": "Dx",
+      "label": "Any prior relevant diagnosis",
+      "mean_abs_shap": 0.0099
+    },
+    {
+      "feature": "Number of sexual partners",
+      "label": "Number of sexual partners",
+      "mean_abs_shap": 0.00558
+    },
+    {
+      "feature": "Dx:HPV",
+      "label": "Previous HPV diagnosis",
+      "mean_abs_shap": 0.00521
+    },
+    {
+      "feature": "Dx:Cancer",
+      "label": "Previous cancer diagnosis",
+      "mean_abs_shap": 0.00518
+    },
+    {
+      "feature": "Hormonal Contraceptives",
+      "label": "Hormonal contraceptive use",
+      "mean_abs_shap": 0.00234
+    },
+    {
+      "feature": "Dx:CIN",
+      "label": "Previous CIN diagnosis",
+      "mean_abs_shap": 0.00214
+    },
+    {
+      "feature": "Smokes (years)",
+      "label": "Years of smoking",
+      "mean_abs_shap": 0.00186
+    },
+    {
+      "feature": "IUD",
+      "label": "Intrauterine device (IUD) use",
+      "mean_abs_shap": 0.00158
+    },
+    {
+      "feature": "Smokes",
+      "label": "History of smoking",
+      "mean_abs_shap": 0.00153
+    },
+    {
+      "feature": "STDs:HPV",
+      "label": "Prior HPV STD record",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "limitations": [
+    "Model trained on public UCI Cervical Cancer (Risk Factors) dataset (n=858, 6.4% positive biopsy).",
+    "Does not include patient-reported symptoms (bleeding, discharge, pelvic pain).",
+    "Moderate predictive discrimination reflects limited questionnaire features without cytology/HPV lab tests.",
+    "Accuracy alone is misleading under class imbalance; evaluate using ROC-AUC, recall, and clinical guidance.",
+    "For screening-support education and hackathon demonstration only; NOT a medical diagnosis."
+  ]
+}

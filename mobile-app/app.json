@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "CerviCare AI",
+    "slug": "cervicare-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "CerviCare AI uses your location to find nearby registered gynecologists and show approximate distance."
+      }
+    },
+    "android": {
+      "package": "org.cervicare.ai",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#FCE7F0",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow CerviCare AI to access your location to find nearby gynecologists."
+        }
+      ],
+      "expo-document-picker",
+      "@react-native-community/datetimepicker",
+      "expo-sharing"
+    ]
+  }
+}

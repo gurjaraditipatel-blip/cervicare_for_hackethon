@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+
+# Local DB / Uploads / Temp
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+!backend/uploads/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
